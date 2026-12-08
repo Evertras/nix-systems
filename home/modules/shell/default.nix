@@ -76,7 +76,13 @@ in
         terraform
 
         # AI / ML
-        ollama # Run LLMs locally
+        # Run LLMs locally. Only expose the ollama binary itself; the package
+        # also ships helper binaries (e.g. bin/generator) that collide with
+        # other packages like kubepug.
+        (runCommand "ollama-bin" { } ''
+          mkdir -p $out/bin
+          ln -s ${ollama}/bin/ollama $out/bin/ollama
+        '')
         python3Packages.huggingface-hub # Hugging Face CLI (hf)
 
         # Data processing
