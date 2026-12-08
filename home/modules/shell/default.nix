@@ -75,6 +75,10 @@ in
         kubelogin
         terraform
 
+        # AI / ML
+        ollama # Run LLMs locally
+        python3Packages.huggingface-hub # Hugging Face CLI (hf)
+
         # Data processing
         asciigraph
         fx
