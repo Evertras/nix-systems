@@ -51,6 +51,7 @@ in
         openssl # for certs, hashing, etc
         pinentry-curses # for gpg
         ranger # file explorer
+        rclone # sync files to/from cloud storage
         scc # code stats
         sipcalc # for IP calculations
         unzip # for unzipping things
