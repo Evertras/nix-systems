@@ -136,6 +136,10 @@ let
         python3 \
         python3-pip \
         python3-venv \
+        python3-openpyxl \
+        poppler-utils \
+        pandoc \
+        graphviz \
         && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
         && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
         && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list \
@@ -150,6 +154,16 @@ let
         curl -fsSL "https://github.com/mikefarah/yq/releases/download/v4.53.3/yq_linux_''${arch}" \
           -o /usr/local/bin/yq; \
         chmod +x /usr/local/bin/yq
+
+    # helm and the duckdb CLI: neither is packaged in Debian trixie, so pull
+    # the upstream release tarballs for this arch into /usr/local/bin.
+    RUN set -eu; \
+        arch="$(dpkg --print-architecture)"; \
+        curl -fsSL "https://get.helm.sh/helm-v4.3.3-linux-''${arch}.tar.gz" \
+          | tar -xz -C /usr/local/bin --strip-components=1 "linux-''${arch}/helm"; \
+        curl -fsSL "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-''${arch}.tar.gz" \
+          | tar -xz -C /usr/local/bin duckdb; \
+        chmod +x /usr/local/bin/helm /usr/local/bin/duckdb
 
     RUN git config --global --add safe.directory '*'
 
