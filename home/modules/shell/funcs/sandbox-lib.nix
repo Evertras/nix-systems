@@ -366,6 +366,37 @@ in
 {
   inherit globalInstructions globalInstructionsFile;
 
+  # Shell completions for one agent's launcher, as an `xdg` attrset: fish
+  # under ~/.config/fish/completions and bash under
+  # ~/.local/share/bash-completion/completions, where bash-completion
+  # lazy-loads it on first use.  Profile names come from the launcher's own
+  # `-l` at completion time rather than being baked in, so they always match
+  # the installed launcher.
+  mkCompletions =
+    agent:
+    let
+      bashFunc = "_" + replaceStrings [ "-" ] [ "_" ] agent.name;
+    in
+    {
+      configFile."fish/completions/${agent.name}.fish".text = ''
+        complete -c ${agent.name} -s p -x -a "(${agent.name} -l 2>/dev/null)" -d "Profile"
+        complete -c ${agent.name} -s l -d "List profile names"
+      '';
+
+      dataFile."bash-completion/completions/${agent.name}".text = ''
+        ${bashFunc}() {
+          local cur="''${COMP_WORDS[COMP_CWORD]}"
+          local prev="''${COMP_WORDS[COMP_CWORD-1]}"
+          if [[ "''${prev}" == "-p" ]]; then
+            # Profiles only: don't fall back to filenames when none match.
+            compopt +o default 2>/dev/null
+            mapfile -t COMPREPLY < <(compgen -W "$(${agent.name} -l 2>/dev/null)" -- "''${cur}")
+          fi
+        }
+        complete -o default -F ${bashFunc} ${agent.name}
+      '';
+    };
+
   # The `funcs` entry for one agent's launcher.
   mkSandboxFunc = agent: {
     # git is needed to initialize a profile's scratch directory on first

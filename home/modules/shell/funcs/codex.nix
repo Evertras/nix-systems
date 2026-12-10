@@ -144,5 +144,6 @@ in
 
   config = mkIf cfg.enable {
     evertras.home.shell.funcs.codex-sandbox = sandbox.mkSandboxFunc codexAgent;
+    xdg = sandbox.mkCompletions codexAgent;
   };
 }

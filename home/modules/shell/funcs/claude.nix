@@ -450,4 +450,7 @@ in
   };
 
   config.evertras.home.shell.funcs.claude-sandbox = sandbox.mkSandboxFunc claudeAgent;
+
+  # Tab completion for `-p <profile>` in bash and fish.
+  config.xdg = sandbox.mkCompletions claudeAgent;
 }
