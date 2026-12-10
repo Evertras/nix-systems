@@ -627,7 +627,16 @@ in
       # profile pointing at another container by name (e.g. an MCP server)
       # can't resolve it.  So skip the override for user-defined networks
       # (anything other than the default bridge or host).
-      resolv_mount=(-v "/etc/resolv.conf:/etc/resolv.conf:ro")
+      #
+      # Under systemd-resolved, /etc/resolv.conf points at the 127.0.0.53
+      # stub, which is loopback on the host and unreachable from the
+      # container's own namespace - every lookup fails with EAI_AGAIN.  Use
+      # resolved's upstream list instead, which names the real servers.
+      host_resolv="/etc/resolv.conf"
+      if [ -f /run/systemd/resolve/resolv.conf ]; then
+        host_resolv="/run/systemd/resolve/resolv.conf"
+      fi
+      resolv_mount=(-v "''${host_resolv}:/etc/resolv.conf:ro")
       if [ -n "''${network_mode}" ] && [ "''${network_mode}" != "host" ]; then
         resolv_mount=()
       fi
