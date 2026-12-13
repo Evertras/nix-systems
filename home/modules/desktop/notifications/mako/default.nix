@@ -60,6 +60,12 @@ in
           default-timeout = cfg.timeoutSeconds.kitty * 1000;
         };
 
+        # niri sends this after every screenshot with no timeout of its own;
+        # match on summary since the app-name depends on how niri is wrapped
+        "summary=\"Screenshot captured\"" = {
+          default-timeout = cfg.timeoutSeconds.screenshot * 1000;
+        };
+
         "urgency=critical" = {
           background-color = theme.colors.urgent;
           border-color = theme.colors.urgent;
