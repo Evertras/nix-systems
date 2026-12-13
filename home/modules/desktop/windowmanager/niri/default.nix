@@ -309,7 +309,7 @@ in
               // After enabling or disabling this, you need to restart the apps for this to take effect.
               prefer-no-csd
 
-              screenshot-path "~/.evertras/screenshots/%Y-%m-%d %H-%M-%S.png"
+              screenshot-path "~/.evertras/screenshots/%Y%m%dT%H%M%S.png"
 
               // Apply to all windows
               window-rule {
