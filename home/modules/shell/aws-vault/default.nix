@@ -156,6 +156,12 @@ in
       file.".aws/config" = mkIf (cfg.profiles != { }) { text = awsConfig; };
     };
 
+    # aws-<profile> expands to selecting that profile, for each one you can
+    # actually select (the credential_process ones, not aws-vault's own)
+    programs.fish.shellAbbrs = mapAttrs' (
+      name: _: nameValuePair "aws-${name}" "set -x AWS_PROFILE ${name}"
+    ) (filterAttrs (_: p: p.credentialProcess.profile != null) cfg.profiles);
+
     evertras.home.shell.pass.enable = true;
   };
 }
