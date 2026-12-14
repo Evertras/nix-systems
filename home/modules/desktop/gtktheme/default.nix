@@ -82,6 +82,8 @@ in
 
   config = mkIf cfg.enable {
     home.pointerCursor = cursorTheme // {
+      enable = true;
+
       x11 = {
         enable = true;
         defaultCursor = "default";

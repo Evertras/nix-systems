@@ -2,7 +2,7 @@
   description = "My systems";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
@@ -10,12 +10,12 @@
     nixpkgs-aws-vault.url = "nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
 
     nixgl.url = "github:nix-community/nixGL";
@@ -72,6 +72,7 @@
                 "1password-cli"
                 "claude-code"
                 "discord"
+                "discord-unwrapped"
                 "nvidia-settings"
                 "nvidia-x11"
                 "obsidian"
@@ -179,6 +180,15 @@
                   nixvim.homeModules.nixvim
                   userData.module
                   ever-tdb.mkHomeModule
+
+                  # Point <nixpkgs> and the `nixpkgs` flake registry entry at
+                  # this flake's locked nixpkgs, so things outside the flake
+                  # (like the tdb devshells' `import <nixpkgs>`) follow upgrades
+                  # on every machine, NixOS or not
+                  {
+                    nix.registry.nixpkgs.flake = nixpkgs;
+                    nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
+                  }
                 ];
                 extraSpecialArgs = { inherit everlib nerdfonts; };
               }

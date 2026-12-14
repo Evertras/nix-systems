@@ -40,13 +40,12 @@ let
     # For ideas: https://www.gnome-look.org/browse?cat=135&ord=rating
     # For names: use nix-find-theme-names
     # Fun ones to go back to:
-    # orchis-theme / Orchis-Purple-Dark-Compact
     # catppuccin-gtk / (figure out overrides: https://github.com/catppuccin/gtk#for-nix-users)
     # matcha-gtk-theme / (Has good red / blue / green / seagreen)
-    # layan-gtk-theme / Layan-Dark (nice purple)
+    # (layan-gtk-theme / Layan-Dark was nice, but removed in 26.11 with gtk-engine-murrine)
     gtkTheme = {
-      name = "Layan-Dark";
-      package = pkgs.layan-gtk-theme;
+      name = "Orchis-Purple-Dark-Compact";
+      package = pkgs.orchis-theme;
     };
 
     # Fun ones to go back to:

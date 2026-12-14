@@ -15,16 +15,18 @@ in
     copilot-lua = mkIf cfg.enableCopilot {
       enable = true;
 
-      filetypes = {
-        markdown = true;
-      };
+      settings = {
+        filetypes = {
+          markdown = true;
+        };
 
-      suggestion = {
-        # Experiment with this, may want it off for perf?
-        enabled = true;
-        autoTrigger = true;
+        suggestion = {
+          # Experiment with this, may want it off for perf?
+          enabled = true;
+          auto_trigger = true;
 
-        # Keymaps: https://github.com/nix-community/nixvim/blob/main/plugins/completion/copilot-lua.nix
+          # Keymaps: https://github.com/zbirenbaum/copilot.lua#setup-and-configuration
+        };
       };
     };
 

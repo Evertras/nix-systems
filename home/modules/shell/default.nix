@@ -64,7 +64,7 @@ in
         btop # fancy top
         eza # nicer ls
         ripgrep # for nvim plugin searching in particular
-        silver-searcher # for searching, does some things that rg doesn't (like -F for fixed strings)
+        silver-searcher-ng # for searching, does some things that rg doesn't (like -F for fixed strings)
         xh # Friendlier curl
 
         # Extras
