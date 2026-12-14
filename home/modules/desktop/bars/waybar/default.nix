@@ -168,7 +168,7 @@ in
 
               # Show date and time
               "clock" = {
-                format = "{:%a %b %d %H:%M}";
+                format = "{:%a %b %d %H:%M %Y}";
                 interval = 60;
                 max-length = 50;
               };
