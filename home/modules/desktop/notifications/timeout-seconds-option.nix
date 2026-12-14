@@ -17,5 +17,13 @@ lib.mkOption {
         screen, in seconds.
       '';
     };
+    options.screenshot = lib.mkOption {
+      type = lib.types.int;
+      default = 10;
+      description = ''
+        How long the niri "Screenshot captured" notification stays on
+        screen, in seconds.
+      '';
+    };
   };
 }
