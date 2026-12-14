@@ -4,8 +4,9 @@ let
   cfg = config.evertras.home.shell.shells.fish;
   theme = config.evertras.themes.selected;
 
-  # Pick an AWS profile with fzf; "none" if cancelled
-  awsProfileSelect = "set -x AWS_PROFILE (aws-profile-list | fzf --height 20%; or echo none)";
+  # Pick an AWS profile with fzf, leaving the current one alone if cancelled.
+  # `set` returns fzf's status here, and begin/end keeps p from leaking.
+  awsProfileSelect = "begin; set -l p (aws-profile-list | fzf --height 20%); and set -x AWS_PROFILE $p; end";
 in
 {
   options.evertras.home.shell.shells.fish = {
