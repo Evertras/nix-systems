@@ -3,6 +3,9 @@ with lib;
 let
   cfg = config.evertras.home.shell.shells.fish;
   theme = config.evertras.themes.selected;
+
+  # Pick an AWS profile with fzf; "none" if cancelled
+  awsProfileSelect = "set -x AWS_PROFILE (aws-profile-list | fzf --height 20%; or echo none)";
 in
 {
   options.evertras.home.shell.shells.fish = {
@@ -70,7 +73,8 @@ in
       };
 
       shellAbbrs = {
-        aws-profile-select = ''export AWS_PROFILE=$(aws-profile-list | fzf --height 20% || echo "none")'';
+        aps = awsProfileSelect;
+        aws-profile-select = awsProfileSelect;
         cat = "bat -p";
         cs = "claude-sandbox";
         g = "git";
