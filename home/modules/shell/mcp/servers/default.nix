@@ -140,7 +140,7 @@ in
             ''';
             args = [ "--port" "8080" "--read-only" ];
             # One command; its stdout is captured verbatim as KEY=value lines.
-            prepare = "aws-vault exec my-env -- aws configure export-credentials --format env-no-export";
+            prepare = "aws configure export-credentials --profile my-env --format env-no-export";
             volumes = [ "$HOME/.kube/config:/kubeconfig:ro" ];
             env.KUBECONFIG = "/kubeconfig";
           };
@@ -195,7 +195,7 @@ in
                   diagnostics to stderr.
 
                   This is where credentials come from, e.g.
-                  `aws-vault exec <env> -- aws configure export-credentials
+                  `aws configure export-credentials --profile <env>
                   --format env-no-export`, or `pass show grafana/token | sed
                   's/^/GRAFANA_TOKEN=/'`.  It may also write side files (e.g.
                   a pinned kubeconfig) for `volumes` to mount.
