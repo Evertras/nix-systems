@@ -100,7 +100,8 @@
     '';
 
     aws-profile-list.body = ''
-      grep '\[profile' ~/.aws/config | awk '{print $2}' | tr -d ']'
+      # vault-* profiles are aws-vault's own, not ones to select
+      grep '\[profile' ~/.aws/config | awk '{print $2}' | tr -d ']' | grep -v '^vault-'
     '';
 
     aws-ami-finder-prefix.body = ''
