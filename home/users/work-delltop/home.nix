@@ -201,6 +201,11 @@ in
       slack
     ];
 
+    sessionVariables = {
+      # Decrypt rclone's encrypted config via pass instead of prompting
+      RCLONE_PASSWORD_COMMAND = "pass show rclone/config";
+    };
+
     # Don't change this, this is the initial install version
     stateVersion = "23.05"; # Please read the comment before changing.
   };
