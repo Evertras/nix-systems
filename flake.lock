@@ -99,11 +99,11 @@
     },
     "ever-tdb": {
       "locked": {
-        "lastModified": 1797280892,
-        "narHash": "sha256-Zc6bYABgU4aY8oAHTEhEmLFSVbyh6w6cXFmlOUEAKgQ=",
+        "lastModified": 1797520760,
+        "narHash": "sha256-fwo0kAWB0S43xwO4bMEjTnQtphJjjcW1TqWpIj9dqXc=",
         "ref": "refs/heads/main",
-        "rev": "385eed3d02817304da6d8bb995a86cd2622107ba",
-        "revCount": 206,
+        "rev": "b029d6a688d164f0fd612006418a74170c8aa372",
+        "revCount": 207,
         "type": "git",
         "url": "ssh://git@github.com/Evertras/nix-tdb"
       },
